@@ -37,68 +37,85 @@ export default function ProductForm({ initialData, onSubmit, submitLabel }: Prod
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 max-w-lg">
+    <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
       {error && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-600 text-sm rounded-lg px-4 py-3">
+        <div className="flex items-center gap-3 bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-lg px-4 py-3">
+          <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
           {error}
         </div>
       )}
-      <div>
-        <label className="label">Name</label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          className="input-field"
-          placeholder="Product name"
-        />
+
+      {/* Product Details */}
+      <div className="bg-slate-50 rounded-xl p-5 space-y-4 border border-slate-100">
+        <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Product Details</p>
+        <div>
+          <label className="label">Name</label>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            className="input-field"
+            placeholder="Product name"
+          />
+        </div>
+        <div>
+          <label className="label">Description</label>
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={4}
+            className="input-field"
+            placeholder="Describe your product..."
+          />
+        </div>
       </div>
-      <div>
-        <label className="label">Description</label>
-        <textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          rows={4}
-          className="input-field"
-          placeholder="Describe your product..."
-        />
-      </div>
-      <div>
-        <label className="label">Price</label>
-        <input
-          type="number"
-          step="0.01"
-          min="0"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          required
-          className="input-field"
-          placeholder="0.00"
-        />
-      </div>
-      <div>
-        <label className="label">Image URL</label>
-        <input
-          type="url"
-          value={imageUrl}
-          onChange={(e) => setImageUrl(e.target.value)}
-          className="input-field"
-          placeholder="https://picsum.photos/seed/example/600/400"
-        />
-        {imageUrl && (
-          <div className="mt-3 relative w-full h-40 rounded-lg overflow-hidden border border-slate-200">
-            <Image
-              src={imageUrl}
-              alt="Preview"
-              fill
-              className="object-cover"
-              sizes="500px"
-              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+
+      {/* Pricing & Media */}
+      <div className="bg-slate-50 rounded-xl p-5 space-y-4 border border-slate-100">
+        <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest">Pricing &amp; Media</p>
+        <div>
+          <label className="label">Price</label>
+          <div className="relative mt-1">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-semibold text-sm">$</span>
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              required
+              className="input-field pl-7 mt-0"
+              placeholder="0.00"
             />
           </div>
-        )}
+        </div>
+        <div>
+          <label className="label">Image URL</label>
+          <input
+            type="url"
+            value={imageUrl}
+            onChange={(e) => setImageUrl(e.target.value)}
+            className="input-field"
+            placeholder="https://images.unsplash.com/..."
+          />
+          {imageUrl && (
+            <div className="mt-3 relative w-full h-44 rounded-xl overflow-hidden border border-slate-100">
+              <Image
+                src={imageUrl}
+                alt="Preview"
+                fill
+                className="object-cover"
+                sizes="600px"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+              />
+            </div>
+          )}
+        </div>
       </div>
+
       <button
         type="submit"
         disabled={submitting}

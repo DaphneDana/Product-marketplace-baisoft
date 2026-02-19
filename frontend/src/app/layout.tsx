@@ -15,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-slate-50 min-h-screen">
+      <body className="antialiased bg-white min-h-screen">
         <Providers>
           <Navbar />
           {children}

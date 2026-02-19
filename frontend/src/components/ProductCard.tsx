@@ -10,8 +10,8 @@ interface ProductCardProps {
 
 export default function ProductCard({ name, description, price, business_name, image_url }: ProductCardProps) {
   return (
-    <div className="group card overflow-hidden hover:shadow-lg transition-all duration-300">
-      <div className="relative h-48 bg-gradient-to-br from-slate-100 to-slate-200 overflow-hidden">
+    <div className="group bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden hover:shadow-lg hover:border-slate-200 transition-all duration-300">
+      <div className="relative h-52 bg-gradient-to-br from-slate-100 to-slate-200 overflow-hidden">
         {image_url ? (
           <Image
             src={image_url}
@@ -27,14 +27,14 @@ export default function ProductCard({ name, description, price, business_name, i
             </svg>
           </div>
         )}
-        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 shadow-sm">
-          <span className="text-sm font-bold text-emerald-600">${price}</span>
+        <div className="absolute top-3 right-3 bg-white rounded-lg px-2.5 py-1 shadow-sm border border-slate-100">
+          <span className="text-sm font-bold text-slate-900">${price}</span>
         </div>
       </div>
       <div className="p-5">
-        <h3 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">{name}</h3>
-        <p className="text-xs text-indigo-500 font-medium mt-1">{business_name}</p>
-        <p className="text-sm text-slate-500 mt-2 line-clamp-2">{description}</p>
+        <h3 className="text-base font-semibold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">{name}</h3>
+        <p className="text-xs text-blue-500 font-semibold mt-1">{business_name}</p>
+        <p className="text-sm text-slate-500 mt-2 line-clamp-2 leading-relaxed">{description}</p>
       </div>
     </div>
   );
